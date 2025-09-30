@@ -1,0 +1,39 @@
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?/$1 [L]
+
+<If "req('Host') == 'dev.pantacom.fr'">
+   AuthUserFile /opt/bitnami/apache2/htdocs/.htpasswd
+   AuthType Basic
+   AuthName "Password Protected"
+   Require valid-user
+</If>
+<Else>
+   Require all granted
+</Else>
+
+#Redirect 301 /sac-moyen-de-jute-avec-fermeture-en-cordon https://dev.pantacom.fr/petit-sac-a-fruits-et-legumes-reutilisable-en-coton
+
+#Redirect 301 /liv-express
+#https://dev.pantacom.fr/lp/Express/liv-express
+
+#Redirect 301 /nouveautes-23
+#https://dev.pantacom.fr/lp/New%2023/nouveautes-23
+
+#Redirect 301 /nouveautes-22
+#https://dev.pantacom.fr/lp/New%2022/nouveautes-22
+
+#Redirect 301 /noel
+#https://dev.pantacom.fr/lp/No%C3%ABl/noel
+
+#Redirect 301 /crayon-a-graines-sprout-personnalisable-pantacom
+#https://dev.pantacom.fr/lp/pantacom/crayon-a-graines-sprout-personnalisable-pantacom
+
+Redirect 301 /categories https://pantacom.fr
+
+Redirect 301 https://www.pantacom.fr https://pantacom.fr
+
+Redirect 301 https://ftp.pantacom.fr https://pantacom.fr
+
+Redirect 301 https://prod.pantacom.fr https://pantacom.fr

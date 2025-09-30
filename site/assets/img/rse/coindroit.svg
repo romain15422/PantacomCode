@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="644.655" height="424.641" viewBox="0 0 644.655 424.641">
+  <defs>
+    <filter id="Tracé_503" x="0" y="0" width="634.167" height="378.882" filterUnits="userSpaceOnUse">
+      <feOffset dx="-7" dy="-2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Groupe_319" data-name="Groupe 319" transform="translate(-1379.355 -143.45)">
+    <g transform="matrix(1, 0, 0, 1, 1379.35, 143.45)" filter="url(#Tracé_503)">
+      <path id="Tracé_503-2" data-name="Tracé 503" d="M1878.5,230.255c-8.8,34.635,9.069,69.958,7.9,105.2-.292,8.812-1.844,17.764-6.826,25.756-17.448,27.988-68.451,33.465-108.865,26.894-23.251-3.78-49.109-9.938-69.468-.744-28.256,12.761-26.623,46.7-53.993,60.49-27.413,13.818-63.134-.751-94.362-8.893-31.608-8.242-67.364-9.3-98.169.492s-55.553,31.342-59.358,56.17v19.71H2001.6l9.917-360.6C1950.7,150.968,1889.874,185.5,1878.5,230.255Z" transform="translate(-1379.35 -143.45)" fill="#3aa110" fill-rule="evenodd"/>
+    </g>
+    <path id="Tracé_504" data-name="Tracé 504" d="M2004.153,283.619c-42.236-5.442-77.021-33.686-119.782-31.269-31.424,1.778-57.1,20.661-68.776,42.016s-12.072,44.971-12.218,67.961c-.044,6.883-.148,14-4.042,20.275-4.908,7.9-15.292,13.385-26.338,16.6-58.689,17.091-123.062-22.179-185.419-14.7-58.175,6.976-93.689,53.228-96.546,96.18-1.66,24.932,4.764,50.132,18.6,72.963" transform="translate(19.702 13.816)" fill="none" stroke="#ffa917" stroke-miterlimit="10" stroke-width="2.426" fill-rule="evenodd"/>
+  </g>
+</svg>

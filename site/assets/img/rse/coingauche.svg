@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="702.502" height="416.502" viewBox="0 0 702.502 416.502">
+  <defs>
+    <linearGradient id="linear-gradient" x1="5.437" y1="-0.959" x2="6.033" y2="-0.959" gradientUnits="objectBoundingBox">
+      <stop offset="0" stop-color="#3aa110"/>
+      <stop offset="1" stop-color="#0f4a60"/>
+    </linearGradient>
+    <filter id="Tracé_501" x="17.081" y="0" width="685.421" height="416.502" filterUnits="userSpaceOnUse">
+      <feOffset dx="7" dy="-2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feFlood flood-color="#040405" flood-opacity="0.161"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Groupe_300" data-name="Groupe 300" transform="translate(-28.498 11)">
+    <g transform="matrix(1, 0, 0, 1, 28.5, -11)" filter="url(#Tracé_501)">
+      <path id="Tracé_501-2" data-name="Tracé 501" d="M0,0C33.6,3.156,79.609,36.842,87.325,59.929s1.209,47.274-7.265,70.229-16.9,45.011-17.216,68.718,17.53,49.89,45.287,63.5c45.471,22.3,110.967,5.163,161.838,20.749,53.018,16.244,77.735,64.1,133.164,75.755,58.228,12.248,116.789-21.78,177.569-20.573,43.713.869,87.532,29.614,86.707,60.19L3.3,393.973Z" transform="translate(19.08 11)" fill="url(#linear-gradient)"/>
+    </g>
+    <path id="Tracé_502" data-name="Tracé 502" d="M0,0C30.436,12.781,53.888,32.294,76.744,51.444c26.692,22.364,54.431,46.3,60.857,75.245,5.318,23.952-4.684,49.064,4.5,72.42,14.586,37.11,75.483,70.544,129.367,75.34s106.264-14.261,159.361-6.177c37.245,5.671,71.908,17.9,104.4,32,22.491,9.762,45.135,21.781,62.4,36.008" transform="translate(29 66.33)" fill="none" stroke="#ffa917" stroke-miterlimit="10" stroke-width="2.593"/>
+  </g>
+</svg>

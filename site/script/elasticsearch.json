@@ -1,0 +1,149 @@
+POST /product/_search
+{
+  "query": {
+    "bool": {
+      "must": {
+        "match" : {
+          "ref" : "PN16020479398"
+        }
+      }
+    }
+  },
+  "aggs":
+    {
+    "facets": {
+      "nested": {
+        "path": "string_facet"
+      },
+      "aggs": {
+        "names": {
+          "terms": { "field": "string_facet.facet_name" },
+          "aggs": {
+            "values": {
+              "terms": { "field": "string_facet.facet_value" }
+            }
+          }
+        }
+      }
+    },
+    "category": {
+      "terms": { "field": "category.keyword" }
+    }
+  }
+}
+
+POST /product/_search
+{
+  "query": {
+    "bool" : {
+      "must" : {
+        "multi_match": {
+          "query": "stylo bic",
+          "fields": ["title"]
+        }
+      },
+      {
+        "filter"
+      }
+    }
+
+  },
+  "aggs": {
+    "facets": {
+      "nested": {
+        "path": "string_facet"
+      },
+      "aggs": {
+        "names": {
+          "terms": { "field": "string_facet.facet_name" },
+          "aggs": {
+            "values": {
+              "terms": { "field": "string_facet.facet_value" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "_source":  ["title"]
+}
+
+
+DELETE product
+
+PUT /product
+{
+  "mappings": {
+    "properties": {
+      "string_facet": {
+        "type": "nested",
+        "properties": {
+          "facet_name": { "type": "keyword"},
+          "facet_value": { "type": "keyword"}
+        }
+      }
+    }
+  }
+}
+
+PUT /product
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "french_elision": {
+          "type":         "elision",
+          "articles_case": true,
+          "articles": [
+              "l", "m", "t", "qu", "n", "s",
+              "j", "d", "c", "jusqu", "quoiqu",
+              "lorsqu", "puisqu"
+            ]
+        },
+        "french_stop": {
+          "type":       "stop",
+          "stopwords":  "_french_"
+        },
+        "french_keywords": {
+          "type":       "keyword_marker",
+          "keywords":   ["Example"]
+        },
+        "french_stemmer": {
+          "type":       "stemmer",
+          "language":   "light_french"
+        }
+      },
+      "analyzer": {
+        "rebuilt_french": {
+          "tokenizer":  "standard",
+          "filter": [
+            "french_elision",
+            "lowercase",
+            "french_stop",
+            "french_keywords",
+            "french_stemmer"
+          ]
+        }
+      }
+    }
+  },
+ "mappings": {
+    "properties": {
+      "title": {
+        "type":"text",
+        "analyzer":"rebuilt_french"
+      },
+      "description": {
+        "type":"text",
+        "analyzer":"rebuilt_french"
+      },
+      "string_facet": {
+        "type": "nested",
+        "properties": {
+          "facet_name": { "type": "keyword"},
+          "facet_value": { "type": "keyword"}
+        }
+      }
+    }
+  }
+}

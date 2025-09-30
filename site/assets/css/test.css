@@ -1,0 +1,115 @@
+/* Images internes aux sections ciblées */
+#pcx-hero img,
+#pcx-features img,
+#pcx-contact img { display:block; max-width:100%;}
+
+/* Boutons (nouvelle classe unique) */
+.pcx-btn-lg{ padding:1rem 1.35rem; }
+
+/* ------------- FEATURES + PICTOS ------------- */
+#pcx-features{ background:#ffffff; padding: clamp(36px,6vw,64px) 0 28px; text-align:center; }
+.pcx-container{ width:min(1200px, 100%); margin:0 auto; padding:0 clamp(16px,4vw,32px); }
+
+#pcx-heading-main{
+  margin:0; color:#175A72; font-size:clamp(22px, 2.6vw, 34px);
+  display:inline-flex; align-items:center; gap:8px;
+}
+.pcx-petal{ width:22px; height:22px; }
+
+#pcx-subtitle{ margin:.35rem 0 0 0; color:#6b7280; font-weight:600; }
+#pcx-intro-1, #pcx-intro-2{
+  margin:12px auto; color:#4c5e66; line-height:1.7; max-width:1000px;
+}
+#pcx-intro-1 span, #pcx-intro-2 span{ font-weight:700; color:#175A72; }
+
+/* Grille 4 items */
+.pcx-feature-list{
+  display:grid; grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: clamp(16px, 2.4vw, 24px);
+  width:min(900px, 100%); margin: 26px auto 6px; list-style:none; padding:0;
+}
+.pcx-feature-list li{ display:grid; place-items:center; gap:10px; padding:10px 6px; }
+.pcx-feature-list img{
+  width:76px; height:76px; object-fit:cover;
+  border-radius:14px; box-shadow: 0 8px 20px rgba(0,0,0,.08);
+}
+.pcx-feature-list p{ margin:0; font-weight:600; color:#21313a; font-size:15px; max-width:220px; }
+
+@media (max-width: 960px){ .pcx-feature-list{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 520px){ .pcx-feature-list{ grid-template-columns: 1fr; } }
+
+/* Carte objectif + CTA */
+.pcx-goal{
+  margin: 24px auto 0;
+  background:#175A72; color:#ffffff;
+  border-radius:14px; padding:14px 18px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.10);
+  width: min(520px, 92%); text-align:left;
+}
+.pcx-goal h3{ margin:0 0 6px 0; color:#ffffff; font-size:18px; }
+#pcx-features .pcx-btn-lg{ display:inline-block; margin:14px auto 0; }
+
+/* ------------- MANIFESTO (bande teal) ------------- */
+#pcx-manifesto{ background:#175A72; color:#ffffff; padding: 28px 0; text-align:center; }
+#pcx-manifesto h2{ margin:0; font-size:clamp(20px, 2.6vw, 30px); font-weight:800; }
+#pcx-manifesto h2 span{ color:#ffb71b; text-decoration: underline; text-underline-offset:3px; }
+
+/* ------------- ADVICE (cartes alternées) ------------- */
+#pcx-advice{ padding: clamp(38px,6vw,64px) clamp(16px,4vw,32px); }
+#pcx-advice > h2{ color:#175A72; margin:0 0 6px 0; text-align:center; font-size:clamp(20px, 2.6vw, 30px); }
+#pcx-advice > p{ color:#6b7280; margin:0 auto 16px; text-align:center; max-width:900px; }
+
+#pcx-advice > article{
+  display:grid; grid-template-columns: minmax(0,1fr) 280px;
+  gap:18px; align-items:center;
+  width:min(1000px, 100%); margin:16px auto; padding:18px;
+  background:#ffffff; border:1px solid rgba(23,90,114,.08);
+  border-radius:16px; box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+#pcx-advice article h3{ margin:0 0 6px 0; color:#234c5d; font-size:18px; }
+#pcx-advice article p{ margin:0 0 8px 0; color:#4c5e66; line-height:1.6; }
+#pcx-advice article > img{
+  width:100%; max-width:280px; justify-self:end; border-radius:14px;
+  box-shadow: 0 10px 26px rgba(0,0,0,.10); background:#fff3d6;
+}
+/* alternance */
+#pcx-advice > article:nth-of-type(even){ grid-template-columns: 280px minmax(0,1fr); }
+#pcx-advice > article:nth-of-type(even) > img{ order:1; justify-self:start; }
+#pcx-advice > article:nth-of-type(even) > div{ order:2; }
+
+@media (max-width: 960px){
+  #pcx-advice > article,
+  #pcx-advice > article:nth-of-type(even){ grid-template-columns: 1fr; }
+  #pcx-advice article > img{ justify-self:center; max-width:360px; }
+}
+
+/* ------------- CULTURE (texte + CTA) ------------- */
+#pcx-culture{ padding: clamp(32px,6vw,56px) clamp(16px,4vw,32px); text-align:center; background:#ffffff; }
+#pcx-culture h2{ margin:0 0 8px 0; color:#175A72; font-size:clamp(20px, 2.4vw, 28px); }
+#pcx-culture p{ margin:0 auto 10px; color:#4c5e66; max-width:800px; line-height:1.7; }
+#pcx-culture .pcx-btn-lg{ display:inline-block; margin-top:14px; }
+
+/* ------------- CONTACT (3 cartes) ------------- */
+#pcx-contact{ position:relative; overflow:hidden; background:#175A72; color:#ffffff;
+  padding: clamp(40px,6vw,70px) clamp(16px,4vw,32px); }
+#pcx-contact-head{ text-align:center; margin-bottom: 18px; }
+#pcx-contact h2{ margin:0; font-size:clamp(20px, 2.6vw, 30px); display:inline-flex; align-items:center; gap:8px; }
+#pcx-contact p{ margin:6px 0 0 0; color:#e8f1f4; }
+
+#pcx-contact-cards{
+  width:min(1100px, 100%); margin:16px auto 0;
+  display:grid; gap: clamp(14px, 2.4vw, 20px);
+  grid-template-columns: repeat(3, minmax(0,1fr));
+}
+#pcx-contact-cards article{
+  background:#ffffff; color:#1b1b1b; border-radius:16px; padding:18px;
+  text-align:center; box-shadow: 0 10px 28px rgba(0,0,0,.15);
+}
+#pcx-contact-cards article img{ width:80px; height:80px; margin:0 auto 10px; border-radius:14px; object-fit:cover; }
+#pcx-contact-cards h3{ margin:4px 0 6px 0; color:#175A72; font-size:18px; }
+#pcx-contact-cards p{ margin:0 0 12px 0; color:#4c5e66; }
+#pcx-contact-cards .pcx-btn{ padding:.75rem 1.1rem; }
+
+#pcx-petals-bg{ position:absolute; right:-10px; bottom:-6px; width:110px; opacity:.25; pointer-events:none; }
+
+@media (max-width: 980px){ #pcx-contact-cards{ grid-template-columns: 1fr; } }

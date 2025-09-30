@@ -1,0 +1,4 @@
+Quel fournisseur ? Traceback (most recent call last):
+  File "process_image.py", line 28, in <module>
+    fournisseur = input("Quel fournisseur ? ")
+OSError: [Errno 9] Bad file descriptor
