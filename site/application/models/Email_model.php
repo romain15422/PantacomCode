@@ -87,13 +87,29 @@ class Email_model extends CI_Model
 
     //send email
     public function send_email($data){
+        // Chargement des variables d'environnement depuis le fichier .env
+        if (file_exists(__DIR__ . '/../../.env')) {
+            $lines = file(__DIR__ . '/../../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+            foreach ($lines as $line) {
+                if (strpos(trim($line), '#') === 0) {
+                    continue;
+                }
+                if (strpos($line, '=') !== false) {
+                    list($name, $value) = explode('=', $line, 2);
+                    $name = trim($name);
+                    $value = trim($value, '"\''); // Enlever les guillemets si présents
+                    putenv($name . '=' . $value);
+                }
+            }
+        }
+        
         $mail = new PHPMailer(true);
         try {
             $mail->isSMTP();
             $mail->Host = 'smtp.sendgrid.net';
             $mail->SMTPAuth = true;
-            $mail->Username = 'apikey'; 
-            $mail->Password = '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';
+            $mail->Username = getenv('MAIL_USERNAME');
+            $mail->Password = getenv('MAIL_PASSWORD');
             $mail->SMTPSecure = 'tls';
             $mail->CharSet = 'UTF-8';
             $mail->Port = 587; 
